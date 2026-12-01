@@ -11,6 +11,7 @@ header {
 body {
     margin: 0;
     font-family: Arial, sans-serif;
+    background-color: whitesmoke;
 }
 
 header {
@@ -70,4 +71,32 @@ strong {
 
 .text1 {
     font-size: 20px;
+}
+
+main {
+    background-color: #333;
+    width: 80%;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    margin-top: 5%;
+    color: white;
+    border-radius: 10px;
+}
+
+main h1 span {
+    text-decoration: underline;
+}
+
+span {
+    text-decoration: underline;
+}
+
+main h2 {
+    text-align: center;
+    text-decoration: underline;
+}
+
+main li {
+    margin: 20px;
 }
