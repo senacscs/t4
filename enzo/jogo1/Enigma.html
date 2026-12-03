@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENIGMA.HTML — O Desafio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="flex flex-col items-center justify-center p-4 sm:p-6 scanlines selection:bg-cyan-500 selection:text-slate-900"
+  >
+    <!-- Canvas para celebração final -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Barra Superior de Status (Visível durante o jogo) -->
+    <header
+      id="game-header"
+      class="hidden w-full max-w-2xl mb-4 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 shadow-lg"
+    >
+      <!-- Indicador de Nível (Clicável no Enigma 7!) -->
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+        <span
+          id="level-badge"
+          class="font-mono-code font-bold text-cyan-400 text-sm sm:text-base tracking-wider select-none"
+        >
+          ENIGMA 01 / 10
+        </span>
+      </div>
+
+      <!-- Vidas / Tentativas -->
+      <div
+        id="lives-container"
+        class="flex items-center gap-1.5"
+        title="Vidas restantes"
+      >
+        <!-- Preenchido via JS -->
+      </div>
+
+      <!-- Cronômetro e Áudio -->
+      <div class="flex items-center gap-3">
+        <div
+          class="font-mono-code text-xs sm:text-sm text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-lg border border-slate-700"
+        >
+          ⏱️ <span id="timer-display">00:00</span>
+        </div>
+        <button
+          id="mute-btn"
+          onclick="toggleMute()"
+          class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+          title="Ativar/Desativar Som"
+        >
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- Barra de Progresso -->
+    <div
+      id="progress-wrapper"
+      class="hidden w-full max-w-2xl mb-6 bg-slate-800/60 h-2 rounded-full overflow-hidden"
+    >
+      <div
+        id="progress-bar"
+        class="bg-gradient-to-r from-cyan-500 to-purple-500 h-full transition-all duration-500"
+        style="width: 10%"
+      ></div>
+    </div>
+
+    <!-- CONTAINER PRINCIPAL DO JOGO -->
+    <main
+      id="game-container"
+      class="w-full max-w-2xl bg-slate-900/95 backdrop-blur-xl rounded-3xl neon-border p-6 sm:p-10 shadow-2xl relative"
+    >
+      <!-- TELA 0: MENU INICIAL -->
+      <div id="start-screen" class="text-center animate-stage">
+        <div
+          class="inline-block px-3 py-1 mb-4 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono-code text-xs tracking-widest uppercase"
+        >
+          &lt;html&gt; Desafio de Lógica &amp; Atenção &lt;/html&gt;
+        </div>
+
+        <h1
+          class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-500 bg-clip-text text-transparent"
+        >
+          ENIGMA.HTML
+        </h1>
+
+        <p
+          class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mb-8 leading-relaxed"
+        >
+          Inspirado nos clássicos jogos de enigma da web: cada resposta certa
+          abre a próxima página. Pense fora da caixa, leia tudo com atenção e
+          cuidado com as armadilhas!
+        </p>
+
+        <!-- Seletor de Dificuldade -->
+        <div class="mb-8">
+          <p
+            class="text-xs font-mono-code uppercase tracking-wider text-slate-400 mb-3"
+          >
+            Escolha o Modo de Jogo:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto">
+            <button
+              id="mode-normal"
+              onclick="selectDifficulty('normal')"
+              class="p-4 rounded-2xl border-2 border-cyan-500 bg-cyan-500/10 text-left transition"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-white">🛡️ Modo Padrão</span>
+                <span
+                  class="text-xs bg-cyan-500/20 text-cyan-300 px-2 py-0.5 rounded-full"
+                  >3 Vidas</span
+                >
+              </div>
+              <p class="text-xs text-slate-400">
+                Você tem 3 chances antes de voltar ao
+                <code class="text-cyan-400">index.html</code>.
+              </p>
+            </button>
+
+            <button
+              id="mode-hardcore"
+              onclick="selectDifficulty('hardcore')"
+              class="p-4 rounded-2xl border-2 border-slate-700 bg-slate-800/50 hover:border-purple-500/60 text-left transition"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-white">💀 HTML Clássico</span>
+                <span
+                  class="text-xs bg-red-500/20 text-red-300 px-2 py-0.5 rounded-full"
+                  >1 Vida</span
+                >
+              </div>
+              <p class="text-xs text-slate-400">
+                Fiel ao código original: errou uma vez, volta direto pro início!
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <button
+          onclick="startGame()"
+          class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-lg shadow-lg shadow-cyan-500/25 transition transform hover:scale-105 active:scale-95"
+        >
+          INICIAR DESAFIO ▶
+        </button>
+      </div>
+
+      <!-- TELA DE JOGO (DINÂMICA PARA OS 10 ENIGMAS) -->
+      <div id="puzzle-screen" class="hidden">
+        <!-- Tag do arquivo HTML simulado -->
+        <div
+          class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800"
+        >
+          <span
+            id="file-name-tag"
+            class="font-mono-code text-xs text-slate-400 bg-slate-950 px-3 py-1 rounded-md border border-slate-800"
+          >
+            📄 enigma1.html
+          </span>
+          <button
+            id="hint-btn"
+            onclick="showHint()"
+            class="text-xs font-medium text-amber-400 hover:text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 px-3 py-1 rounded-full transition flex items-center gap-1"
+          >
+            💡 Pedir Dica
+          </button>
+        </div>
+
+        <!-- Caixa de Dica (Oculta até clicar) -->
+        <div
+          id="hint-box"
+          class="hidden mb-5 p-3.5 rounded-xl bg-amber-950/40 border border-amber-500/40 text-amber-200 text-xs sm:text-sm flex items-start gap-2.5"
+        >
+          <span class="text-base">💡</span>
+          <p id="hint-text"></p>
+        </div>
+
+        <!-- Área de Conteúdo do Enigma -->
+        <div id="puzzle-content" class="animate-stage">
+          <!-- Renderizado via JavaScript -->
+        </div>
+
+        <!-- Mensagem de Feedback (Erro / Acerto) -->
+        <div
+          id="feedback-banner"
+          class="hidden mt-6 p-3.5 rounded-xl text-center font-medium text-sm transition-all"
+        ></div>
+      </div>
+
+      <!-- TELA DE GAME OVER (QUANDO PERDE AS VIDAS) -->
+      <div id="gameover-screen" class="hidden text-center animate-stage">
+        <div
+          class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-3xl"
+        >
+          💥
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-red-400 mb-2">
+          Redirecionado para index.html!
+        </h2>
+        <p
+          id="gameover-reason"
+          class="text-slate-300 text-sm sm:text-base max-w-md mx-auto mb-6"
+        >
+          Você clicou no link errado e suas tentativas acabaram. Nos jogos
+          clássicos de enigma, o erro leva de volta ao começo!
+        </p>
+        <div
+          class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 max-w-sm mx-auto mb-6 font-mono-code text-xs text-slate-400"
+        >
+          &lt;a href="index.html"&gt;Tentar Novamente&lt;/a&gt;
+        </div>
+        <button
+          onclick="resetToStart()"
+          class="px-8 py-3.5 rounded-2xl bg-red-500 hover:bg-red-400 text-white font-bold shadow-lg shadow-red-500/25 transition transform hover:scale-105"
+        >
+          🔄 Voltar ao Início
+        </button>
+      </div>
+
+      <!-- TELA DE VITÓRIA -->
+      <div id="victory-screen" class="hidden text-center animate-stage">
+        <div
+          class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-emerald-500/10 border border-emerald-500/40 flex items-center justify-center text-4xl shadow-lg shadow-emerald-500/20"
+        >
+          🏆
+        </div>
+        <div
+          class="inline-block px-3 py-1 mb-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 font-mono-code text-xs"
+        >
+          200 OK — TODOS OS ENIGMAS RESOLVIDOS
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-3">
+          Você Venceu o Desafio!
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-md mx-auto mb-6">
+          Parabéns! Você superou todas as armadilhas de lógica, matemática,
+          código-fonte e atenção.
+        </p>
+
+        <!-- Estatísticas Finais -->
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-8">
+          <div class="bg-slate-950/80 border border-slate-800 p-3 rounded-2xl">
+            <div class="text-xs text-slate-400 mb-1">Tempo</div>
+            <div
+              id="final-time"
+              class="font-mono-code font-bold text-cyan-400 text-base sm:text-lg"
+            >
+              00:00
+            </div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 p-3 rounded-2xl">
+            <div class="text-xs text-slate-400 mb-1">Erros</div>
+            <div
+              id="final-errors"
+              class="font-mono-code font-bold text-purple-400 text-base sm:text-lg"
+            >
+              0
+            </div>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 p-3 rounded-2xl">
+            <div class="text-xs text-slate-400 mb-1">Rank</div>
+            <div
+              id="final-rank"
+              class="font-bold text-emerald-400 text-sm sm:text-base"
+            >
+              Gênio
+            </div>
+          </div>
+        </div>
+
+        <button
+          onclick="resetToStart()"
+          class="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold shadow-lg shadow-emerald-500/25 transition transform hover:scale-105"
+        >
+          Jogar Novamente 🔁
+        </button>
+      </div>
+    </main>
+
+    <!-- Rodapé discreto -->
+    <footer class="mt-6 text-center text-xs text-slate-500 font-mono-code">
+      Inspire-se, pense fora da caixa &bull; Feito em HTML5 / JS
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

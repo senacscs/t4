@@ -1,38 +1,122 @@
-html, body {
-    height: 100%;
-    margin: 0;
-    padding: 0;
+:root {
+  --bg-dark: #090d16;
+  --card-bg: #111827;
+  --accent-cyan: #06b6d4;
+  --accent-purple: #8b5cf6;
+  --accent-green: #10b981;
+  --accent-red: #ef4444;
 }
 
 body {
-background-image: url(fundinho.jpg);
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
-height: 100%;
-width: 100%;
-overflow: hidden;
+  background-color: var(--bg-dark);
+  color: #f3f4f6;
+  font-family: "Inter", sans-serif;
+  background-image:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(6, 182, 212, 0.08),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(139, 92, 246, 0.08),
+      transparent 25%
+    );
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-h1 {
-    color: rgb(3, 19, 24);
-    background-color: black;
-    border-radius: 20px;
-    width: 25%;
-    text-align: center;
-    position: relative;
-    margin-top: 35%;
-    margin-left: 36%;
-    margin-bottom: 35%;
-    margin-right: 30%;
+.font-mono-code {
+  font-family: "Fira Code", monospace;
 }
 
-h1 a {
-color: rgb(12, 56, 67);
-text-decoration: none;
+/* Efeito de brilho neon */
+.neon-border {
+  box-shadow:
+    0 0 15px rgba(6, 182, 212, 0.15),
+    inset 0 0 15px rgba(6, 182, 212, 0.05);
+  border: 1px solid rgba(6, 182, 212, 0.3);
 }
 
-h1 a:hover {
-    color: rgb(79, 97, 255);
-    transition: color 0.8s;
+.neon-text-cyan {
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+}
+
+/* Animação de erro (tremida) */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-8px);
+  }
+  40%,
+  80% {
+    transform: translateX(8px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+  border-color: var(--accent-red) !important;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Animação de entrada suave */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-stage {
+  animation: fadeInScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Estilo customizado para botões de opção */
+.option-btn {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.option-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-cyan);
+  background-color: rgba(6, 182, 212, 0.1);
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2);
+}
+
+.option-btn:active {
+  transform: translateY(0);
+}
+
+/* Efeito de scanline sutil */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.15) 50%,
+    rgba(0, 0, 0, 0.15)
+  );
+  background-size: 100% 4px;
+}
+
+/* Canvas de confetes */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
 }
