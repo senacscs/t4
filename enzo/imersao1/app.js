@@ -1,61 +1,64 @@
-function pesquisar() {
-    // Obtém a seção HTML onde os resultados serão exibidos
-    let section = document.getElementById("resultados-pesquisa");
-
-    let campoPesquisa = document.getElementById("campo-pesquisa").value;
-
-    // Se campoPesquisa for uma string vazia
-    if (!campoPesquisa) {
-        section.innerHTML = "<p>Nada foi encontrado. Você precisa digitar o nome de um jogo ou de algo relacionado.</p>";
-        return;
-    }
-
-    campoPesquisa = campoPesquisa.toLowerCase();
-
-    // Inicializa uma string vazia para armazenar os resultados
-    let resultados = "";
-    let titulo = ""; 
-    let descricao = "";
-    let tags = "";
-
-    // Se a palavra "lista" for digitada, mostra todos os resultados
-    if (campoPesquisa === "lista") {
-        for (let dado of dados) {
-            resultados += `
-            <div class="item-resultado">
-                <h2>
-                    <a href="#" target="_blank">${dado.titulo}</a>
-                </h2>
-                <p class="descricao-meta">${dado.descricao}</p>
-                <a href=${dado.link} target="_blank">Mais informações</a>
-            </div>
-        `;
-        }
-    } else {
-        // Itera sobre cada dado da lista de dados
-        for (let dado of dados) {
-            titulo = dado.titulo.toLowerCase();
-            descricao = dado.descricao.toLowerCase();
-            tags = dado.tags.toLowerCase();
-            // Verifica se o campo de pesquisa está presente no título, descrição ou tags
-            if (titulo.includes(campoPesquisa) || descricao.includes(campoPesquisa) || tags.includes(campoPesquisa)) {
-                resultados += `
-                <div class="item-resultado">
-                    <h2>
-                        <a href="#" target="_blank">${dado.titulo}</a>
-                    </h2>
-                    <p class="descricao-meta">${dado.descricao}</p>
-                    <a href=${dado.link} target="_blank">Mais informações</a>
-                </div>
-            `;
-            }
-        }
-    }
-
-    if (!resultados) {
-        resultados = "<p>Nada foi encontrado</p>";
-    }
-
-    // Atribui os resultados gerados à seção HTML
-    section.innerHTML = resultados;
+// Função auxiliar para remover acentos e padronizar em minúsculas
+function normalizarTexto(texto) {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 }
+
+// Função auxiliar para montar o HTML de cada card (evita código duplicado)
+function criarCardJogo(dado) {
+  return `
+        <div class="item-resultado">
+            <h2>
+                <a href="${dado.link}" target="_blank" rel="noopener noreferrer">${dado.titulo}</a>
+            </h2>
+            <p class="descricao-meta">${dado.descricao}</p>
+            <a href="${dado.link}" target="_blank" rel="noopener noreferrer">Mais informações</a>
+        </div>
+    `;
+}
+
+function pesquisar() {
+  const section = document.getElementById("resultados-pesquisa");
+  const campoPesquisa = document.getElementById("campo-pesquisa").value.trim();
+
+  if (!campoPesquisa) {
+    section.innerHTML =
+      "<p>Nada foi encontrado. Você precisa digitar o nome de um jogo ou de algo relacionado.</p>";
+    return;
+  }
+
+  const termo = normalizarTexto(campoPesquisa);
+
+  // Filtra os jogos: retorna tudo se digitou "lista" OU se o termo bater com título, descrição ou tags
+  const jogosFiltrados = dados.filter((dado) => {
+    if (termo === "lista") return true;
+
+    const titulo = normalizarTexto(dado.titulo);
+    const descricao = normalizarTexto(dado.descricao);
+    const tags = normalizarTexto(dado.tags);
+
+    return (
+      titulo.includes(termo) ||
+      descricao.includes(termo) ||
+      tags.includes(termo)
+    );
+  });
+
+  // Se nenhum jogo passou no filtro
+  if (jogosFiltrados.length === 0) {
+    section.innerHTML = "<p>Nada foi encontrado.</p>";
+    return;
+  }
+
+  // Transforma a lista filtrada em HTML e exibe na tela
+  section.innerHTML = jogosFiltrados.map(criarCardJogo).join("");
+}
+
+document.getElementById("form-pesquisa").addEventListener("submit", (event) => {
+    event.preventDefault(); // Evita que a página recarregue ao enviar o formulário
+    pesquisar();
+});
+
+  

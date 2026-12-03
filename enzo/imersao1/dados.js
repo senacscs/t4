@@ -65,5 +65,125 @@ let dados = [
         link: "https://pt.wikipedia.org/wiki/Counter_Strike_1.8",
         tags: "Counter Strike, tiro, counter strike, Tiro, arma, ação, acao, Acao, Ação, Tiro, cs, Cs, CS  "
     },
-    
+    {
+        titulo: "The Legend of Zelda: Breath of the Wild",
+        descricao: "Um jogo de ação e aventura em mundo aberto onde você controla Link, que desperta de um sono de cem anos para derrotar Calamity Ganon e salvar o reino de Hyrule.",
+        link: "https://www.zelda.com/breath-of-the-wild/",
+        tags: "nintendo switch mundo aberto rpg aventura link hyrule"
+    },
+    {
+        titulo: "God of War Ragnarök",
+        descricao: "Kratos e Atreus devem viajar pelos Nove Reinos em busca de respostas enquanto as forças asgardianas se preparam para a batalha profetizada que causará o fim do mundo.",
+        link: "https://www.playstation.com/pt-br/games/god-of-war-ragnarok/",
+        tags: "playstation ps4 ps5 acao mitologia nordica kratos atreus"
+    },
+    {
+        titulo: "Elden Ring",
+        descricao: "Um RPG de ação e fantasia sombria desenvolvido pela FromSoftware e escrito em colaboração com George R. R. Martin. Explore as Terras Intermédias para se tornar o Lorde Prístino.",
+        link: "https://en.bandainamcoent.eu/elden-ring/elden-ring",
+        tags: "soulslike pc xbox playstation dificil fantasia sombria fromsoftware"
+    },
+    {
+        titulo: "Red Dead Redemption 2",
+        descricao: "Estados Unidos, 1899. Arthur Morgan e a gangue Van der Linde são forçados a fugir. Com agentes federais e os melhores caçadores de recompensas no seu encalço, a gangue precisa roubar e lutar para sobreviver.",
+        link: "https://www.rockstargames.com/reddeadredemption2/",
+        tags: "velho oeste faroeste rockstar mundo aberto historia arthur morgan"
+    },
+    {
+        titulo: "Hollow Knight",
+        descricao: "Uma aventura de ação clássica em estilo 2D por um vasto mundo interligado. Explore cavernas serpenteantes, cidades antigas e ermos mortais enquanto luta contra criaturas corrompidas.",
+        link: "https://www.hollowknight.com/",
+        tags: "indie metroidvania 2d plataforma insetos"
+    },
+    {
+        titulo: "The Witcher 3: Wild Hunt",
+        descricao: "Você é Geralt de Rívia, mercenário matador de monstros. O lugar é um continente devastado pela guerra e infestado de monstros que você pode explorar à vontade. Seu contrato atual: encontrar Ciri.",
+        link: "https://www.thewitcher.com/br/pt-br/witcher3",
+        tags: "rpg bruxo geralt fantasia cd projekt red"
+    },
+    {
+        titulo: "Grand Theft Auto VI",
+        descricao: "De volta ao estado de Leonida e às ruas banhadas pelo sol de Vice City, acompanhe a dupla Lucia e Jason na maior e mais imersiva evolução da série Grand Theft Auto.",
+        link: "https://www.rockstargames.com/VI",
+        tags: "gta 6 rockstar mundo aberto vice city acao ps5 xbox"
+    },
+    {
+        titulo: "Baldur's Gate 3",
+        descricao: "Reúna seu grupo e retorne aos Reinos Esquecidos em uma história de amizade, traição, sacrifício e sobrevivência baseada nas regras de Dungeons & Dragons.",
+        link: "https://baldursgate3.game/",
+        tags: "rpg turnos d&d fantasia escolhas larian pc ps5 xbox"
+    },
+    {
+        titulo: "Cyberpunk 2077",
+        descricao: "Uma história de ação e aventura em mundo aberto ambientada em Night City, uma megalópole obcecada por poder, glamour e biomodificações.",
+        link: "https://www.cyberpunk.net/br/pt-br/",
+        tags: "rpg futurista sci-fi ficcao cientifica tiro primeira pessoa keanu reeves"
+    },
+    {
+        titulo: "Resident Evil Requiem",
+        descricao: "Um novo capítulo intenso de survival horror da Capcom, alternando perspectivas e estilos de combate enquanto novos segredos biológicos vêm à tona.",
+        link: "https://www.residentevil.com/",
+        tags: "terror survival horror zumbis capcom suspense leon"
+    },
+    {
+        titulo: "Clair Obscur: Expedition 33",
+        descricao: "Um RPG por turnos com combate reativo e estética inspirada na Belle Époque francesa, onde um grupo parte em missão para deter a Pintora antes que ela apague mais pessoas da existência.",
+        link: "https://www.expedition33.com/",
+        tags: "rpg turnos fantasia arte historia pc ps5 xbox"
+    },
+    {
+        titulo: "Minecraft",
+        descricao: "Explore mundos gerados aleatoriamente e construa desde a mais simples das casas até o mais grandioso dos castelos neste fenômeno mundial de criatividade e sobrevivência.",
+        link: "https://www.minecraft.net/pt-br",
+        tags: "sandbox sobrevivencia construcao blocos multiplayer criativo"
+    },
+    {
+        titulo: "Counter-Strike 2",
+        descricao: "O maior FPS tático competitivo para PC, trazendo gráficos atualizados na engine Source 2, granadas de fumaça dinâmicas e partidas ranqueadas de alta precisão.",
+        link: "https://www.counter-strike.net/cs2",
+        tags: "fps tiro competitivo esports multiplayer valve pc gratuito"
+    },
+    {
+        titulo: "The Last of Us Part I",
+        descricao: "Em uma civilização devastada onde infectados e sobreviventes endurecidos correm soltos, Joel é contratado para tirar Ellie de uma zona de quarentena militar.",
+        link: "https://www.playstation.com/pt-br/games/the-last-of-us-part-i/",
+        tags: "historia drama pos-apocaliptico zumbis joel ellie naughty dog"
+    },
+    {
+        titulo: "Hades",
+        descricao: "Desafie o deus dos mortos enquanto você luta para sair do Submundo neste roguelike frenético e premiado dos criadores de Bastion e Transistor.",
+        link: "https://www.supergiantgames.com/games/hades/",
+        tags: "roguelike indie mitologia grega acao is isometrico"
+    },
+    {
+        titulo: "Stardew Valley",
+        descricao: "Você herdou a antiga fazenda do seu avô. Armado com ferramentas de segunda mão e algumas moedas, você parte para começar sua nova vida no campo.",
+        link: "https://www.stardewvalley.net/",
+        tags: "fazenda simulador indie relaxante pixel art cooperativo"
+    },
+    {
+        titulo: "Monster Hunter Wilds",
+        descricao: "Cace monstros colossais em ecossistemas vivos e dinâmicos que mudam drasticamente conforme o clima, jogando sozinho ou em modo cooperativo online.",
+        link: "https://www.monsterhunter.com/wilds/",
+        tags: "rpg acao cacada monstros cooperativo capcom"
+    },
+    {
+        titulo: "DOOM: The Dark Ages",
+        descricao: "Uma prequela sombria com estética medieval onde você encarna o DOOM Slayer em uma guerra brutal contra as legiões do Inferno usando armas pesadas e um escudo-serra.",
+        link: "https://doom.bethesda.net/",
+        tags: "fps tiro acao medieval demonios bethesda id software"
+    },
+    {
+        titulo: "Celeste",
+        descricao: "Ajude Madeline a sobreviver aos seus demônios interiores em sua jornada até o topo da Montanha Celeste, neste jogo de plataforma super preciso e emocionante.",
+        link: "https://www.celestegame.com/",
+        tags: "indie plataforma 2d dificil pixel art superacao"
+    },
+    {
+        titulo: "Forza Horizon 6",
+        descricao: "Acelere por paisagens deslumbrantes inspiradas no Japão em um festival automotivo de mundo aberto com centenas de carros licenciados e corridas dinâmicas.",
+        link: "https://forza.net/",
+        tags: "corrida carros mundo aberto xbox pc japao"
+    }
 ];
+    

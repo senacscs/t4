@@ -1,32 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Catálogo pesquisável de videojogos com sinopses, gêneros e links oficiais."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>VideoJogos - Catálogo de Games</title>
+  </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Jogos</title>
-</head>
-
-<body>
+  <body>
     <header>
-        <h1>VideoJogos</h1> 
+      <h1>VideoJogos</h1>
     </header>
+
     <main>
-        <section>
-            <input type="text" placeholder="Digite a palavra 'lista' para ver todos os resultados." id="campo-pesquisa">
-            <button onclick="pesquisar()">Pesquisar Jogo</button>
-        </section>
-        <section class="resultados-pesquisa" id="resultados-pesquisa">
-        </section>
+      <section aria-label="Área de pesquisa">
+        <form id="form-pesquisa" role="search">
+          <input
+            type="search"
+            id="campo-pesquisa"
+            aria-label="Pesquisar jogo por nome, gênero ou palavra-chave"
+            placeholder="Digite o nome de um jogo ou 'lista' para ver todos"
+            autocomplete="off"
+          />
+          <button type="submit">Pesquisar Jogo</button>
+        </form>
+      </section>
+
+      <section
+        class="resultados-pesquisa"
+        id="resultados-pesquisa"
+        aria-live="polite"
+      ></section>
     </main>
-    <br>
+
     <footer>
-        <p>2024 - VideoJogos. Todos os direitos reservados</p>
-        <p>Entre em contato pelo email: enzobossardi23@gmail.com</p>
+      <p>2026 - VideoJogos. &copy; Todos os direitos reservados.</p>
+      <p>
+        Entre em contato pelo email:
+        <a href="mailto:enzobossardi23@gmail.com">enzobossardi23@gmail.com</a>
+      </p>
     </footer>
+
     <script src="dados.js"></script>
     <script src="app.js"></script>
-</body>
-
+  </body>
 </html>
