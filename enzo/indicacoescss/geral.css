@@ -1,58 +1,101 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
   background-color: #1465bb;
+  font-family: Arial, sans-serif;
+  min-height: 100vh; /* Faz o corpo ocupar a altura total da tela */
+  padding: 90px 15px 30px; /* Espaço superior para o header fixo e margens laterais no celular */
+
+  /* Centraliza todas as divs no meio da tela (horizontal e verticalmente) */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px; /* Espaço automático entre uma div e outra */
 }
 
 header {
-  text-align: center;
-  background-color: #333;
-  width: 100%;
-  padding: 10px;
+  display: flex;
   justify-content: center;
   align-items: center;
   position: fixed;
-  color: white;
   top: 0;
-  font-weight: bold;
-  font-size: 40px;
-}
-
-.titulo {
-  position: fixed;
-  top: 0;
+  left: 0;
   width: 100%;
+  padding: 15px 10px;
   background-color: #333;
   color: white;
-  padding: 10px 0;
+  font-weight: bold;
+  /* clamp() ajusta o tamanho da fonte automaticamente entre 22px (celular) e 40px (PC) */
+  font-size: clamp(22px, 5vw, 40px);
+  text-align: center;
   z-index: 1000;
-  margin: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
-.menu {
-  width: 80%;
-  position: relative;
+/* Estiliza tanto a classe .menu quanto qualquer outra div principal da página */
+.menu,
+div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%; /* Ocupa a largura disponível em telas pequenas */
+  max-width: 850px; /* Limita a largura máxima em monitores grandes para não esticar demais */
+  padding: clamp(
+    20px,
+    5vw,
+    50px
+  ); /* Padding reduz automaticamente no celular */
+  background-color: #333;
+  color: white;
   border-radius: 10px;
-  margin-left: auto;
-  margin-right: auto;
-  top: 100px;
-  padding: 20px;
-  max-width: 500px;
-  background-color: grey;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Garante que vídeos ou iframes dentro das divs não vazem da tela no celular */
+iframe,
+video,
+img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+h2 {
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  font-size: 30px;
+  width: 100%;
+  background-color: #333;
+  bottom: 0;
+  position: fixed;
+  color: white;
+  padding: 15px 10px;
+  font-family: Arial, sans-serif;
+  font-weight: bolder;
 }
 
 p {
-  position: relative;
-  text-align: center;
-  border-radius: 10px;
-  font-family: Arial, sans-serif;
+  padding: 10px;
 }
 
 a {
-  position: relative;
-  top: 30px;
-  right: 30px;
-  color: black;
+  color: rgb(113, 113, 255);
 }
 
-a:hover {
-  color: blue;
+/* Ajuste extra para telas de celular (menores que 600px) */
+@media (max-width: 600px) {
+  body {
+    padding-top: 75px;
+  }
 }
