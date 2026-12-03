@@ -1,52 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tecnologiamat</title>
+    <title>TecnologiaMat - ChatGPT</title>
+    <!-- Fonte moderna do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="icone_Tecnologiamat-removebg-preview.png">
 </head>
 <body>
-    <header><h1 class="titulo">Chat GPT</h1></header>
     <div class="custom-cursor"></div>
+
+    <header>
+        <div class="container">
+            <span class="badge">Inteligência Artificial & Matemática</span>
+            <h1 class="titulo">ChatGPT</h1>
+            <p class="subtitulo">Entenda o funcionamento e a matemática por trás dos modelos de linguagem.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Seção 1 -->
+        <section class="card">
+            <h2>O que é o ChatGPT?</h2>
+            <p>
+                O ChatGPT é um modelo de linguagem avançado criado pela OpenAI, baseado na arquitetura <strong>GPT (Generative Pre-trained Transformer)</strong>. Ele é projetado para compreender e gerar texto de maneira semelhante à comunicação humana.
+            </p>
+            <p>
+                Treinado em uma vasta quantidade de dados textuais, o modelo é capaz de responder a perguntas, fornecer explicações detalhadas, criar conteúdos e resolver problemas de forma coerente e contextual.
+            </p>
+        </section>
+
+        <!-- Seção 2 -->
+        <section class="card">
+            <h2>Como ele funciona?</h2>
+            <p>
+                O ChatGPT opera através de uma arquitetura chamada <strong>Transformer</strong>, uma rede neural projetada especificamente para processar e gerar sequências de texto em 5 etapas principais:
+            </p>
+
+            <div class="steps-grid">
+                <div class="step">
+                    <h3>1. Treinamento</h3>
+                    <p>O modelo absorve grandes volumes de texto da internet, aprendendo padrões de linguagem, gramática, fatos e raciocínio lógico.</p>
+                </div>
+                <div class="step">
+                    <h3>2. Entrada (Input)</h3>
+                    <p>Quando você envia uma pergunta ou comando (prompt), o sistema recebe esse texto como ponto de partida.</p>
+                </div>
+                <div class="step">
+                    <h3>3. Processamento</h3>
+                    <p>O texto é dividido em pequenas unidades (tokens) e analisado por camadas de neurônios artificiais que avaliam o contexto e a relação entre as palavras.</p>
+                </div>
+                <div class="step">
+                    <h3>4. Geração de Resposta</h3>
+                    <p>Com base nos padrões aprendidos, o modelo calcula e seleciona as palavras mais prováveis para dar continuidade ao texto com coerência.</p>
+                </div>
+                <div class="step">
+                    <h3>5. Saída (Output)</h3>
+                    <p>A resposta final é entregue em formato de texto, ajustada continuamente ao contexto da conversa.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção 3 -->
+        <section class="card">
+            <h2>Onde está a matemática?</h2>
+            <p>
+                A base do ChatGPT envolve uma combinação robusta de <strong>álgebra linear, probabilidade, estatística e cálculo diferencial</strong> aplicados às redes neurais:
+            </p>
+            <ul class="math-list">
+                <li><strong>Álgebra Linear:</strong> Utiliza vetores e matrizes (embeddings) para representar palavras numericamente e aplicar transformações lineares.</li>
+                <li><strong>Probabilidade e Estatística:</strong> Calcula a distribuição de probabilidade para prever qual será a próxima palavra (token) mais adequada.</li>
+                <li><strong>Mecanismo de Self-Attention:</strong> Permite que o modelo dê "pesos" diferentes às palavras, focando nas partes mais relevantes da frase.</li>
+                <li><strong>Cálculo Diferencial:</strong> Técnicas como <em>backpropagation</em> e gradiente descendente otimizam e ajustam os parâmetros do modelo durante o treinamento.</li>
+            </ul>
+        </section>
+
+        <!-- Seção 4 -->
+        <section class="card referencias-section">
+            <h2>Referências e Artigos Científicos</h2>
+            <ul class="lista-referencias">
+                <li>
+                    <strong>Vaswani, A., et al. (2017):</strong> <em>"Attention is All You Need"</em> – Artigo seminal que introduz a arquitetura Transformer, a base do ChatGPT.
+                </li>
+                <li>
+                    <strong>Radford, A., et al. (2019):</strong> <em>"Language Models are Unsupervised Multitask Learners"</em> – Estudo que introduz a série GPT da OpenAI.
+                </li>
+                <li>
+                    <strong>Brown, T., et al. (2020):</strong> <em>"Language Models are Few-Shot Learners"</em> – Apresenta o GPT-3 e a geração de texto em larga escala.
+                </li>
+                <li><a href="#" target="_blank">Acessar Paper Original (ArXiv)</a></li>
+                <li><a href="#" target="_blank">Material Complementar (Book Link)</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projeto TecnologiaMat &copy;</p>
+    </footer>
+
     <script src="script.js"></script>
-    <h1 class="texto">O QUE É O CHATGPT?</h1>
-    <br>
-    <h2>O ChatGPT é um modelo de linguagem avançado criado pela OpenAI.  Baseado na arquitetura GPT (Generative Pre-trained Transformer). Ele é projetado para compreender e gerar texto de maneira semelhante a como os humanos se comunicam. 
-        O GPT-4, por exemplo, é uma das versões mais avançadas dessa série e foi treinado em uma vasta quantidade de dados textuais, o que lhe permite responder a perguntas, fornecer explicações, criar conteúdos, e muito mais, de forma coerente e contextual.</h2>
-    <br>
-        <h1 class="como">COMO ELE FUNCIONA?</h1>
-        <br>
-    <h2>O ChatGPT funciona através de uma arquitetura chamada Transformer, que é uma rede neural projetada para processar e gerar texto.</h2>
-   <br>
-    <h2>TREINAMENTO: <br>
-        O modelo é treinado através de grandes volumes de texto da internet,aprendendo padrões de linguagem, gramática, fatos e até algum senso comum. Ele não tem conhecimento específico de eventos após seu treinamento.</h2>
-        <br>
-        <h2>ENTRADA: <br> Quando você faz uma pergunta ou fornece uma frase, o modelo recebe esse texto como entrada.</h2>
-         <br>
-        <h2>PROCESSAMENTO: <br> O modelo divide o texto em pequenas unidades de texto e usa camadas de neurônios artificias para processar essas unidades. Ele leva em conta o contexto, ou seja, a relação entre palavras e frases anteriores.
-        <br>
-        </h2>
-        <h2>GERAÇÃO DE RESPOSTA:  <br> Baseado no contexto e nos padrões aprendidos durante o treinamento, o modelo gera uma sequência de palavras como resposta. Ele seleciona palavras que são mais prováveis de seguir a entrada fornecida, tentando manter a coerência e relevância.</h2>
-    <h2>SAÍDA: <br> A resposta gerada é então apresentada a você como texto. O modelo ajusta suas respostas com base no contexto fornecido para melhorar a relevância.
-    </h2>
-    <br>
-    <h1 class="onde">ONDE ESTÁ A MATEMÁTICA?</h1>
-    <br>
-    <h2>A matemática do ChatGPT envolve uma combinação de álgebra linear, probabilidade, estatística, e cálculo diferencial, aplicada em uma arquitetura de redes neurais conhecida como Transformer.</h2>
-   <br>
-    <h2>O ChatGPT usa conceitos de álgebra linear, cálculo diferencial, probabilidade e estatística para funcionar. Ele é baseado na arquitetura Transformer, que usa vetores para representar palavras, aplica transformações lineares e funções de ativação, e calcula probabilidades para prever a próxima palavra. O mecanismo de self-attention ajuda o modelo a focar nas partes mais relevantes do texto, enquanto técnicas como backpropagation e otimização ajustam o modelo durante o treinamento.</h2>
-    <h1 class="referencias">Referências:</h1>
-    <ul class="lista1">
-        <li>Paper Link</li>
-        <li>Book Link</li>
-    </ul>
-    <h1 class="artigos">Artigos de Referências</h1>
-    <ul class="lista2">
-        <li>Vaswani, A., et al. (2017). "Attention is All You Need" – Artigo seminal que introduz a arquitetura Transformer, que é a base do ChatGPT.</li>
-        <li>Radford, A., et al. (2019) - Artigo que introduz a série GPT da OpenAI, que culminou no ChatGPT.</li>
-        <li>Brown, T., et al. (2020) - Este artigo apresenta o GPT-3, que é a base para a geração de texto em larga escala usada em modelos como o ChatGPT.</li>
-    </ul>
 </body>
 </html>

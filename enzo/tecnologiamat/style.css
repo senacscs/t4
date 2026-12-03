@@ -1,182 +1,205 @@
-html, body {
-    height: 100%;
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent: #10a37f; /* Verde característico da OpenAI */
+    --accent-hover: #0d8a6a;
+    --border-color: #334155;
+}
+
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-    background-image: url(c5647f479f129fee01f01a2e334dd19d.jpg);
-    background-position: center;
-    background-size: cover;
-    cursor: none;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
 }
 
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Cabeçalho */
 header {
-    background-color: rgba(0, 0, 0, 0.432);
-    height: 75px;
-    position: absolute;
-    top: 0;
-    width: 100%;
-    display: flex;
-    color: white;
-    align-items: center;
-
+    text-align: center;
+    padding: 60px 20px;
+    background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 40px;
 }
 
-.custom-cursor {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background-color: #fff;
-    border-radius: 50%;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    transition: width 0.15s ease, height 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-    z-index: 1000;
-    cursor: none;
-}
- 
-.interactive-element {
-    margin: 10px;
-    padding: 10px 20px;
-    background-color: #555;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    cursor: none;
-    /* */
-    list-style: none;
-    text-decoration: none;
-    font-size: 24px;
-    color: white;
-    position: relative;
-    display: inline-block;
-    padding-bottom: 5px;
-    transition: color 0.3s ease;
-    box-shadow: 0 0 10px blue;
-}
- 
-.interactive-element:hover {
-    background-color: #777;
-    cursor: none;
-    color: black;
-    box-shadow: 0 0 30px blue;
-    transition: box-shadow 1s;
-}
- 
-.interactive-element::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 5px;
-    width: 100%;
-    height: 2px;
-    background-color: black;
-    transform: scaleX(0);
-    transform-origin: bottom right;
-    transition: transform 0.8s ease;
-}
- 
-.interactive-element:hover::after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
-}
- 
-.interactive-element:hover ~ .custom-cursor {
-    width: 12px;
-    height: 12px;
-    background-color: #ff6347;
-    cursor: none;
+.badge {
+    background-color: rgba(16, 163, 127, 0.15);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 .titulo {
-    position: absolute;
-    left: 525px;
-    font-style: italic;
-    font-size: 50px;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin: 15px 0 10px;
+    background: linear-gradient(90deg, #ffffff, #10a37f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.texto {
-    color: white;
-    position: relative;
-    top: 100px;
-    left: 455px;
-    background-color: black;
-    width: 29%;
-    border-radius: 10px;
-    box-shadow: 0 0 10px white;
+.subtitulo {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
-h2 {
-    color: white;
+/* Cartões de Conteúdo */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+    font-size: 1.6rem;
+    color: var(--accent);
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.card p {
+    color: #e2e8f0;
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+}
+
+.card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Grade de Etapas (Como funciona) */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+}
+
+.step {
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 8px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.step:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.step h3 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.step p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* Listas */
+.math-list, .lista-referencias {
+    list-style-position: inside;
+    margin-top: 15px;
+}
+
+.math-list li, .lista-referencias li {
+    margin-bottom: 12px;
+    color: #e2e8f0;
+    padding-left: 10px;
+    border-left: 3px solid var(--accent);
+    list-style: none;
+}
+
+.lista-referencias a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.lista-referencias a:hover {
+    text-decoration: underline;
+}
+
+/* Rodapé */
+footer {
     text-align: center;
-    position: relative;
-    top: 100px;
-    margin-left: 100px;
-    margin-right: 100px;
+    padding: 30px 20px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 40px;
 }
 
-.como {
-    color: white;
-    position: relative;
-    top: 100px;
-    left: 440px;
-    background-color: black;
-    width: 31%;
-    border-radius: 10px;
-    box-shadow: 0 0 10px white;
+/* Responsividade */
+@media (max-width: 600px) {
+    .titulo {
+        font-size: 2.5rem;
+    }
+    .card {
+        padding: 20px;
+    }
 }
 
-.onde {
-    color: white;
-    position: relative;
-    top: 100px;
-    left: 390px;
-    background-color: black;
-    width: 40%;
-    border-radius: 10px;
-    box-shadow: 0 0 10px white;
+/* Esconde o cursor padrão apenas em computadores */
+@media (pointer: fine) {
+    body, a, .interactive-element {
+        cursor: none;
+    }
+
+    .custom-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--accent);
+        background-color: rgba(16, 163, 127, 0.2);
+        border-radius: 50%;
+        pointer-events: none; /* Impede que o cursor bloqueie cliques */
+        transform: translate(-50%, -50%); /* Centraliza exatamente na ponta do mouse */
+        transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+        z-index: 9999;
+    }
+
+    /* Efeito quando passa por cima de elementos interativos */
+    .custom-cursor.hover {
+        width: 45px;
+        height: 45px;
+        background-color: rgba(16, 163, 127, 0.15);
+        border-color: #ffffff;
+    }
 }
 
-.referencias {
-    color: white;
-    position: relative;
-    top: 100px;
-    left: 520px;
-    background-color: black;
-    width: 15%;
-    border-radius: 10px;
-    box-shadow: 0 0 10px white;
-}
-
-.artigos {
-    color: white;
-    position: relative;
-    top: 100px;
-    left: 455px;
-    background-color: black;
-    width: 26%;
-    border-radius: 10px;
-    box-shadow: 0 0 10px white;
-}
-
-.lista1 {
-    position: relative;
-    top: 100px;
-    left: 520px;
-    color: white;
-    font-size: 20px;
-    list-style: circle;
-}
-
-.lista2 {
-    position: relative;
-    left: 0px;
-    top: 100px
-    ;
-    font-size: 10px;
-    color: white;
-    font-size: 20px;
+/* Esconde o cursor customizado em celulares/tablets */
+@media (pointer: coarse) {
+    .custom-cursor {
+        display: none;
+    }
 }
