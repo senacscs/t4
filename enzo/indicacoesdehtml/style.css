@@ -1,33 +1,66 @@
 body {
-    background-image: url("imagemdefundoparaosite.jpg");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    text-align: center;
+  background-image: url("images/imagemdefundoparaosite.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  text-align: center;
 }
-h1{
-    text-align: center;
+
+h1 {
+  text-align: center;
 }
+
 h2 {
-    text-align: center;
+  text-align: center;
 }
 
-   img {
-    display: block;
-    margin-left: auto;     
-    margin-right: auto;
-   }
-    iframe {
-        display: block;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    section {
-        background-color: gray;
-        width: 75%;
-        margin-left: auto;
-        margin-right: auto;
-        border-radius: 5px;
-    }
+p {
+  padding: 10px;
+}
 
-   
+img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+iframe {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+section {
+  background-color: gray;
+  width: 75%;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 5px;
+  padding: 20px;
+}
+
+.link-dinamico {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: #0056b3;
+  font-weight: bold;
+  font-size: 18px;
+  transition: all 0.2s;
+}
+
+/* Esconde o texto original ao passar o mouse */
+.link-dinamico:hover {
+  color: transparent;
+}
+
+/* Mostra o texto do data-hover no lugar */
+.link-dinamico:hover::after {
+  content: attr(data-hover);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #3d3bb6; /* Cor do novo texto */
+  white-space: nowrap;
+  text-decoration: underline;
+}
