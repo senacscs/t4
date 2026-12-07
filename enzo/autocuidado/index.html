@@ -1,43 +1,77 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Autocuidado</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
     <div class="custom-cursor"></div>
-    <script src="script.js"></script>
-    <video autoplay muted loop id="background-video">
-        <source src="drone.mp4" type="video/mp4">
-        Seu navegador não suporta a tag de vídeo.
+
+    <video autoplay muted loop playsinline id="background-video">
+      <source src="images/drone.mp4" type="video/mp4" />
+      Seu navegador não suporta a tag de vídeo.
     </video>
-    <div class="menu">
-    <header class="titulo">Autocuidado</header>
-    <h1>O que é autocuidado?</h1>
-    <h2>Autocuidado é o conjunto de práticas que uma pessoa adota para manter e melhorar sua saúde física, mental e emocional. Inclui cuidados como alimentação saudável, exercício físico, sono adequado, manejo do estresse, e manutenção de relacionamentos saudáveis. É essencial para prevenir doenças, reduzir o estresse e melhorar a qualidade de vida.</h2>
-    <h1>Qual a importância do autocuidado?</h1>
-    <h2>Autocuidado é o conjunto de práticas que uma pessoa adota para manter e melhorar sua saúde física, mental e emocional. Inclui cuidados como alimentação saudável, exercício físico, sono adequado, manejo do estresse, e manutenção de relacionamentos saudáveis. É essencial para prevenir doenças, reduzir o estresse e melhorar a qualidade de vida.</h2>
-    <h1>Tipos de autocuidado e exemplos de práticas.</h1>
-    <h2>O autocuidado abrange diferentes áreas da vida:</h2>
-    <ul>
-        <li>Físico: Exercício regular, alimentação saudável, sono adequado.</li>
-        <br>
-        <li>Mental e Emocional: Meditação, terapia, hobbies.</li>
-        <br>
-        <li>Social: Manter conexões com amigos e familiares.</li>
-        <br>
-        <li>Espiritual: Meditação, reflexão sobre propósito.</li>
-        <br>
-        <li>Profissional: Equilíbrio entre trabalho e vida pessoal, pausas no trabalho.</li>
-    </ul>
-    <marquee scrollamount="15" style="margin: 30px; padding: 10px; letter-spacing: 60px;" >
-        <img src="1autocuidado.jpg" alt="">
-        <img src="2autocuidado.jpg" alt="">
-        <img src="3autocuidado.jpg" alt="">
-        <img src="4autocuidado.jpg" alt="">
-    </marquee>
-</div>
-</body>
+
+    <main class="menu">
+      <header class="titulo">
+        <h1>Autocuidado</h1>
+      </header>
+
+      <section>
+        <h2>O que é autocuidado?</h2>
+        <p>
+          Autocuidado é o conjunto de práticas que uma pessoa adota para manter e
+          melhorar sua saúde física, mental e emocional. Inclui cuidados como
+          alimentação saudável, exercício físico, sono adequado, manejo do
+          estresse e manutenção de relacionamentos saudáveis. É essencial para
+          prevenir doenças, reduzir o estresse e melhorar a qualidade de vida.
+        </p>
+      </section>
+
+      <section>
+        <h2>Qual a importância do autocuidado?</h2>
+        <p>
+          Praticar o autocuidado fortalece a resiliência emocional, aumenta a
+          disposição no dia a dia e previne o esgotamento físico e mental
+          (burnout), promovendo equilíbrio e longevidade.
+        </p>
+      </section>
+
+      <section>
+        <h2>Tipos de autocuidado e exemplos de práticas</h2>
+        <p>O autocuidado abrange diferentes áreas da vida:</p>
+        <ul>
+          <li>
+            <strong>Físico:</strong> Exercício regular, alimentação saudável,
+            sono adequado.
+          </li>
+          <li>
+            <strong>Mental e Emocional:</strong> Meditação, terapia, hobbies.
+          </li>
+          <li>
+            <strong>Social:</strong> Manter conexões com amigos e familiares.
+          </li>
+          <li>
+            <strong>Espiritual:</strong> Meditação, reflexão sobre propósito.
+          </li>
+          <li>
+            <strong>Profissional:</strong> Equilíbrio entre trabalho e vida
+            pessoal, pausas no trabalho.
+          </li>
+        </ul>
+      </section>
+
+      <div class="galeria-imagens">
+        <img src="images/1autocuidado.jpg" alt="Prática de autocuidado 1" />
+        <img src="images/2autocuidado.jpg" alt="Prática de autocuidado 2" />
+        <img src="images/3autocuidado.jpg" alt="Prática de autocuidado 3" />
+        <img src="images/4autocuidado.jpg" alt="Prática de autocuidado 4" />
+      </div>
+    </main>
+
+    <!-- O script foi movido para o final para carregar apenas após o HTML existir -->
+    <script src="script.js"></script>
+  </body>
 </html>

@@ -1,116 +1,173 @@
-html {
-    cursor: none;
+* {
+  box-sizing: border-box;
 }
 
-html, body{
-    margin: 0;
-    padding: 0;
-    width: 100%;
+html {
+  cursor: none;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
 }
 
 body {
-    background-image: url(drone.mp4);
-    overflow-x: hidden;
+  /* Removido background-image: url(drone.mp4) pois vídeos não funcionam como imagem de fundo no CSS */
+  background-color: #000; /* Cor de fundo caso o vídeo demore a carregar */
+  overflow-x: hidden;
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
 }
 
+/* Cursor customizado */
 .custom-cursor {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background-color: #fff;
-    border-radius: 50%;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    transition: width 0.15s ease, height 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-    z-index: 1000;
+  position: fixed; /* 'fixed' evita que o cursor suma ao rolar a página para baixo */
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #fff;
+  border: 1px solid #000; /* Ajuda a enxergar o cursor sobre o fundo branco do menu */
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.15s ease,
+    height 0.15s ease,
+    background-color 0.15s ease;
+  z-index: 1000;
 }
 
-.titulo {
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-}
-
-header {
-    text-align: center;
-    font-size: 30px;
-    font-family: fantasy;
-}
-
-.menu {
-    width: 80%;
-    background-color: white;    
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 5%;
-    border-radius: 20px;
-    opacity: 60%;
-    border-top: 0.3rem solid blue;
-    border-bottom: 0.3rem solid blue;
-    border-right: 0.3rem solid yellow;
-    border-left: 0.3rem solid yellow;
-    box-shadow: 0 0 20px 0 blue ;
-}
-
-.menu:hover{
-box-shadow: 0 0 60px 0 yellow;
-transition: box-shadow 2.5s;
-}
-
+/* Vídeo de fundo */
 #background-video {
-    position: fixed;
-    right: 0;   
-    bottom: 0;
-    min-width: 100%;
-    min-height: 100%;
-    z-index: -1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover; /* Garante que o vídeo cubra a tela sem distorcer */
+  z-index: -1;
 }
 
-.content {
-    position: relative;
-    z-index: 1;
-    color: white;
-    text-align: center;
-    padding-top: 50px;
+/* Cartão principal */
+.menu {
+  width: 80%;
+  max-width: 1000px;
+  /* rgba deixa APENAS o fundo transparente, mantendo o texto e as imagens 100% nítidos */
+  background-color: rgba(255, 255, 255, 0.75);
+  color: #111;
+  margin: 4% auto;
+  padding: 30px 40px;
+  border-radius: 20px;
+  border-top: 0.3rem solid blue;
+  border-bottom: 0.3rem solid blue;
+  border-right: 0.3rem solid yellow;
+  border-left: 0.3rem solid yellow;
+  box-shadow: 0 0 20px 0 blue;
+  transition:
+    box-shadow 1.2s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
-h1 {
-    position: relative;
-    left: 10px;
+.menu:hover {
+  box-shadow: 0 0 60px 0 yellow;
+}
+
+/* Cabeçalho e Títulos */
+header.titulo h1 {
+  text-align: center;
+  font-size: 42px;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  margin-top: 0;
+  margin-bottom: 30px;
+}
+
+section {
+  margin-bottom: 30px;
 }
 
 h2 {
-    text-align: center;
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #002266;
 }
 
-h1, h2 {
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+p {
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: justify;
+  margin: 0 0 15px 0;
+}
+
+/* Lista de práticas */
+ul {
+  padding: 0;
+  margin: 20px 0;
 }
 
 ul li {
-    position: relative;
-    text-align: center;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    font-size: 20px;
-    list-style: none;
-    font-weight: bold;
+  text-align: center;
+  font-size: 19px;
+  list-style: none;
+  margin-bottom: 16px; /* Substitui os antigos <br /> */
 }
 
+/* Galeria de imagens (substituindo o antigo <marquee>) */
+.galeria-imagens {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+  padding: 10px;
+}
+
+.galeria-imagens img {
+  width: 180px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.galeria-imagens img:hover {
+  transform: scale(1.08);
+}
+
+/* Responsividade (Celulares e Tablets) */
 @media screen and (max-width: 768px) {
-    .container {
-      width: 100%; 
-        }
-        h1 {
-            position: relative;
-            left: 50px;
-        }
-        .menu {
-            background-color: black;
-            color: white;
-        }
+  html {
+    cursor: auto; /* Restaura o cursor normal em telas touch */
   }
-  
-  @media screen and (min-width: 601px) and (max-width: 1024px) {
-    .container {
-      width: 90%; 
-    }
+
+  .custom-cursor {
+    display: none;
   }
-  
+
+  .menu {
+    width: 92%;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+  }
+
+  h2 {
+    color: #ffeb3b;
+    text-align: center;
+  }
+
+  p {
+    text-align: left;
+    font-size: 16px;
+  }
+
+  ul li {
+    font-size: 16px;
+  }
+}
