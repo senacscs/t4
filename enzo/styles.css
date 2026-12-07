@@ -46,16 +46,18 @@ body {
   margin: 0;
   background: var(--fundo);
   color: var(--texto);
-  font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+  font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   * {
-    cursor: none;
+    cursor: none !important;
   }
 }
 
@@ -64,7 +66,10 @@ a {
   text-decoration: none;
 }
 
-h1, h2, h3, p {
+h1,
+h2,
+h3,
+p {
   margin: 0;
 }
 
@@ -93,7 +98,9 @@ img {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--borda);
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .topo__nome {
@@ -132,7 +139,10 @@ img {
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 600;
-  transition: border-color 0.2s ease, transform 0.15s ease, background-color 0.3s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    background-color 0.3s ease;
 }
 
 .btn-tema:hover {
@@ -140,7 +150,7 @@ img {
   transform: translateY(-1px);
 }
 
-/* ---------- Abridura ---------- */
+/* ---------- Abertura ---------- */
 .hero {
   min-height: 100svh;
   padding: calc(var(--altura-topo) + 2rem) 1.5rem 6rem;
@@ -170,11 +180,17 @@ img {
 }
 
 @keyframes entrada {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-/* Mousesão Icone */
+/* Mousesão Ícone */
 .mouse {
   position: absolute;
   bottom: 2.25rem;
@@ -199,13 +215,21 @@ img {
   margin: 0 auto;
   border-radius: 4px;
   background: var(--cor-mouse);
-  animation: rolar 2.2s cubic-bezier(.15, .41, .69, .94) infinite;
+  animation: rolar 2.2s cubic-bezier(0.15, 0.41, 0.69, 0.94) infinite;
 }
 
 @keyframes rolar {
-  0%   { opacity: 0; }
-  10%  { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(14px); opacity: 0; }
+  0% {
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
 }
 
 /* ---------- Seções ---------- */
@@ -239,7 +263,12 @@ img {
   border: 1px solid var(--borda);
   border-radius: var(--raio);
   box-shadow: var(--brilho);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
+  will-change: transform;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.3s ease;
 }
 
 .card:hover,
@@ -282,7 +311,10 @@ img {
   overflow: hidden;
   border: 1px solid var(--borda);
   box-shadow: var(--brilho);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .curriculo__link img {
@@ -323,9 +355,42 @@ img {
   font-size: 0.9rem;
 }
 
+/* ---------- Cursor Personalizado ---------- */
+.curzr-arrow-pointer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: opacity 0.15s ease;
+}
+
+.curzr-arrow-pointer svg {
+  display: block;
+  transition: transform 0.15s ease;
+  transform-origin: top left;
+}
+
+.curzr-arrow-pointer.is-hover svg {
+  transform: scale(1.22);
+}
+
+@media (hover: none) or (pointer: coarse) {
+  .curzr-arrow-pointer {
+    display: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
