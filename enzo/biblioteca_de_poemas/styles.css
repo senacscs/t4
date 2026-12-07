@@ -1,139 +1,196 @@
-body, html {
-    margin: 0;
-    padding: 0;
-    height: 100%;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Faz a página deslizar suavemente ao clicar nos botões */
+}
+
+body,
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
 }
 
 body {
-    background-image: url(fundo\ branco\ biblioteca.jpg);
+  background-image: url("images/fundo branco biblioteca.jpg");
+  background-attachment: fixed;
+  background-size: cover;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #111;
 }
 
+/* Cabeçalho */
 header {
-    background-image: url(biblioteca2.jpg);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-    color: white;
-    text-align: center;
-    height: 595px;
-    position: relative;
-    bottom: 50px;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url("images/biblioteca2.jpg"); /* Escurece levemente a foto para o título branco se destacar */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 450px;
+  padding: 20px;
 }
 
 h1 {
-    position: relative;
-    top: 240px;
-    font-size: 70px;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  margin: 0;
+  font-size: clamp(
+    38px,
+    6vw,
+    70px
+  ); /* Adapta o tamanho da fonte em celulares e monitores */
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
 }
 
-.poema1 {
-    position: relative;
-    top: 100px;
-    margin-right: 200px;
-    margin-left: 200px;
-    border: 0.2rem solid black;
-    border-radius: 10px;
+/* Barra de navegação (botões) */
+.botoes {
+  background-color: #333;
+  width: 100%;
+  padding: 15px 20px;
+  border-top: 0.1rem solid white;
+  border-bottom: 0.1rem solid white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  position: sticky; /* Mantém a barra presa no topo ao rolar a página */
+  top: 0;
+  z-index: 100;
 }
 
-.poema2 {
-    position: relative;
-    top: 200px;
-    margin-right: 200px;
-    margin-left: 200px;
-    border: 0.2rem solid black;
-    border-radius: 10px;
+.botao-poema {
+  display: inline-block;
+  background-color: black;
+  color: white;
+  padding: 12px 28px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 16px;
+  font-family: sans-serif;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
 }
 
-.poema3 {
-    position: relative;
-    top: 300px;
-    margin-right: 200px;
-    margin-left: 200px;
-    border: 0.2rem solid black;
-    border-radius: 10px;
+.botao-poema:hover {
+  background-color: white;
+  color: black;
+  transform: translateY(-2px);
 }
 
-.poema4 {
-    position: relative;
-    top: 400px;
-    margin-right: 200px;
-    margin-left: 200px;
-    border: 0.2rem solid black;
-    border-radius: 10px;
+/* Container dos poemas */
+.corpo {
+  max-width: 850px;
+  margin: 60px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px; /* Substitui os top: 100px, 200px, 300px... */
 }
 
-.poema5 {
-    position: relative;
-    top: 500px;
-    margin-right: 200px;
-    margin-left: 200px;
-    border: 0.2rem solid black;
-    border-radius: 10px;
+/* Cartão de cada poema (unifica .poema1 até .poema5) */
+.poema {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 0.2rem solid black;
+  border-radius: 12px;
+  padding: 30px 40px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  scroll-margin-top: 90px; /* Evita que o menu fixo cubra o título ao clicar no botão */
+}
+
+.numero-poema {
+  display: inline-block;
+  font-weight: bold;
+  font-size: 16px;
+  background-color: #111;
+  color: #fff;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 50%;
+  margin-bottom: 10px;
 }
 
 h2 {
-    font-size: 25px;
-    font-family: cursive;
-    position: relative;
-    left: 30px;
+  font-size: 26px;
+  font-family: cursive;
+  margin: 5px 0 20px 0;
 }
 
-p {
-    font-family: cursive;
-    margin-left: 50px;
-    margin-right: 50px;
+.verso {
+  font-family: cursive;
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 20px 0;
 }
 
-.botoes {
-    background-color: #333;
-    width: 100%;
-    position: relative;
-    bottom:50px;
-    border-top: 0.1rem solid white;
-    border-bottom: 0.1rem solid white;
+.autor {
+  font-family: cursive;
+  font-weight: bold;
+  text-align: right;
+  margin: 0;
 }
 
-button {
-    background-color: black; /* Verde */
-    color: white;
-    padding: 15px 32px;
-    text-align: center;
-    font-size: 16px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-left: 100px;
-  }
+/* Rodapé */
+footer {
+  text-align: center;
+  padding: 25px 20px;
+  background-color: white;
+  width: 100%;
+  border-top: 0.2rem solid black;
+  margin-top: 80px;
+}
 
-  button:hover {
-    background-color: white; /* Mudança de cor ao passar o mouse */
-    color: black;
-  }
-
-  footer {
-    position: relative;
-    top: 600px;
-    text-align: center;
-    height: 80px;
-    background-color: white;
-    width: 100%;
-    border-top: 0.2rem solid black;
+footer p {
+  margin: 0 0 10px 0;
+  font-weight: bold;
 }
 
 .styled-link {
-    position: relative;
-    bottom: 20px;
-    font-size: 1.5rem;
-    text-decoration: none;
-    color: black;
-    font-weight: bold;
-    text-decoration: none; /* Remove a linha padrão */
-    border-bottom: 2px solid transparent; /* Inicialmente, sem linha */
-    transition: border-bottom 0.5s ease-in-out; /* Efeito de transição suave */
+  display: inline-block;
+  font-size: 1.25rem;
+  color: black;
+  font-weight: bold;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.3s ease,
+    border-bottom 0.3s ease;
+}
+
+.styled-link:hover {
+  color: blue;
+  border-bottom: 2px solid blue;
+}
+
+/* Responsividade para celulares */
+@media screen and (max-width: 600px) {
+  header {
+    height: 300px;
   }
-  
-  .styled-link:hover {
-    color: blue;
-    border-bottom: 2px solid blue; /* Aparece a linha ao passar o mouse */
+
+  .poema {
+    padding: 20px;
   }
+
+  .verso {
+    font-size: 16px;
+  }
+
+  .botao-poema {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+}
